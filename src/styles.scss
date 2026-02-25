@@ -1,1 +1,17 @@
 /* You can add global styles to this file, and also import other style files */
+@media (max-width: 992px) {
+
+  .sidebar {
+    position: absolute;
+    left: -250px;
+  }
+
+  .main-content {
+    margin-left: 0;
+  }
+
+}
+body {
+  overflow-x: hidden;
+}
+

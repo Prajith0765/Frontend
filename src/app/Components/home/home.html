@@ -1,0 +1,104 @@
+<div class="container-fluid">
+
+  <!-- Page Title -->
+  <div class="row mb-4">
+    <div class="col">
+      <h2 class="fw-bold text-primary">Dashboard</h2>
+      <p class="text-muted">Welcome to HealthCare Hospital Management System</p>
+    </div>
+  </div>
+
+  <!-- Summary Cards -->
+  <div class="row g-4">
+
+    <div class="col-md-3">
+      <div class="card shadow-sm dashboard-card border-0">
+        <div class="card-body text-center">
+          <h5 class="card-title text-muted">Total Patients</h5>
+          <h3 class="fw-bold text-primary">{{ patientCount }}</h3>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card shadow-sm dashboard-card border-0">
+        <div class="card-body text-center">
+          <h5 class="card-title text-muted">Doctors</h5>
+          <h3 class="fw-bold text-success">{{ doctorCount }}</h3>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card shadow-sm dashboard-card border-0">
+        <div class="card-body text-center">
+          <h5 class="card-title text-muted">Appointments Today</h5>
+          <h3 class="fw-bold text-warning">32</h3>
+        </div>
+      </div>
+    </div>
+
+
+  </div>
+
+  <!-- Recent Activity Section -->
+  <div class="row mt-5">
+    <div class="col-lg-8">
+      <div class="card shadow-sm border-0">
+        <div class="card-header bg-white fw-bold">
+          Recent Appointments
+        </div>
+        <div class="card-body">
+
+          <table class="table table-hover">
+            <thead>
+              <tr>
+                <th>Patient</th>
+                <th>Doctor</th>
+                <th>Date</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Prajith</td>
+                <td>Dr. Kumar</td>
+                <td>19 Feb 2026</td>
+                <td><span class="badge bg-success">Completed</span></td>
+              </tr>
+              <tr>
+                <td>Arun</td>
+                <td>Dr. Meena</td>
+                <td>19 Feb 2026</td>
+                <td><span class="badge bg-warning">Pending</span></td>
+              </tr>
+              <tr>
+                <td>Divya</td>
+                <td>Dr. Raj</td>
+                <td>20 Feb 2026</td>
+                <td><span class="badge bg-danger">Cancelled</span></td>
+              </tr>
+            </tbody>
+          </table>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Info Card -->
+    <div class="col-lg-4">
+      <div class="card shadow-sm border-0">
+        <div class="card-header bg-white fw-bold">
+          Hospital Info
+        </div>
+        <div class="card-body">
+          <p><strong>Name:</strong> HealthCare Hospitals</p>
+          <p><strong>Location:</strong> Chennai, Tamil Nadu</p>
+          <p><strong>Contact:</strong> +91 9876543210</p>
+          <p><strong>Email:</strong> info@healthcare.com</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>

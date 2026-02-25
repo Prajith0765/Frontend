@@ -1,0 +1,210 @@
+<div class="container-fluid doctor-container">
+
+  <!-- Page Header -->
+  <div class="page-header mb-4">
+    <h2 class="page-title">
+      {{ isEditMode ? 'Edit Doctor' : 'Doctor Registration' }}
+    </h2>
+    <p class="text-muted">
+      {{ isEditMode 
+          ? 'Update doctor details below.' 
+          : 'Fill in the details to register a new doctor.' }}
+    </p>
+  </div>
+
+  <!-- Doctor Form Card -->
+  <div class="card doctor-card shadow-lg">
+    <div class="card-body">
+
+      <form #doctorForm="ngForm" (ngSubmit)="onSubmit(doctorForm)">
+
+        <div class="row g-4">
+
+          <!-- Doctor ID -->
+          <div class="col-md-4">
+            <label class="form-label">Doctor ID</label>
+
+            <!-- Edit Mode -->
+            <input *ngIf="isEditMode"
+                   type="text"
+                   class="form-control"
+                   name="doctorId"
+                   [(ngModel)]="doctor.doctorId"
+                   readonly>
+
+            <!-- Create Mode -->
+            <input *ngIf="!isEditMode"
+                   type="text"
+                   class="form-control"
+                   value="New"
+                   disabled>
+          </div>
+
+          <!-- Doctor Name -->
+          <div class="col-md-4">
+            <label class="form-label">
+              Doctor Name <span class="required">*</span>
+            </label>
+            <input type="text"
+                   class="form-control"
+                   name="name"
+                   [(ngModel)]="doctor.name"
+                   required
+                   placeholder="Enter Doctor Name">
+          </div>
+
+          <!-- Gender -->
+          <div class="col-md-4">
+            <label class="form-label">
+              Gender <span class="required">*</span>
+            </label>
+            <select class="form-select"
+                    name="gender"
+                    [(ngModel)]="doctor.gender"
+                    required>
+              <option value="" disabled>Select Gender</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <!-- Date of Birth -->
+          <div class="col-md-4">
+            <label class="form-label">
+              Date of Birth <span class="required">*</span>
+            </label>
+            <input type="date"
+                   class="form-control"
+                   name="dateOfBirth"
+                   [(ngModel)]="doctor.dateOfBirth"
+                   required>
+          </div>
+
+          <!-- Specialization -->
+          <div class="col-md-4">
+            <label class="form-label">
+              Specialization <span class="required">*</span>
+            </label>
+            <input type="text"
+                   class="form-control"
+                   name="specialization"
+                   [(ngModel)]="doctor.specialization"
+                   required
+                   placeholder="Enter Specialization">
+          </div>
+
+          <!-- Experience -->
+          <div class="col-md-4">
+            <label class="form-label">
+              Experience (Years) <span class="required">*</span>
+            </label>
+            <input type="number"
+                   class="form-control"
+                   name="experience"
+                   [(ngModel)]="doctor.experience"
+                   required
+                   min="0"
+                   max="50"
+                   placeholder="Enter Experience">
+          </div>
+
+          <!-- Phone Number -->
+          <div class="col-md-4">
+            <label class="form-label">
+              Phone Number <span class="required">*</span>
+            </label>
+            <input type="tel"
+                   class="form-control"
+                   name="phoneNumber"
+                   [(ngModel)]="doctor.phoneNumber"
+                   required
+                   placeholder="Enter Phone Number">
+          </div>
+
+          <!-- Email -->
+          <div class="col-md-4">
+            <label class="form-label">
+              Email <span class="required">*</span>
+            </label>
+            <input type="email"
+                   class="form-control"
+                   name="email"
+                   [(ngModel)]="doctor.email"
+                   required
+                   placeholder="Enter Email">
+          </div>
+
+          <!-- City -->
+          <div class="col-md-4">
+            <label class="form-label">
+              City <span class="required">*</span>
+            </label>
+            <input type="text"
+                   class="form-control"
+                   name="city"
+                   [(ngModel)]="doctor.city"
+                   required
+                   placeholder="Enter City">
+          </div>
+
+          <!-- Postal Code -->
+          <div class="col-md-4">
+            <label class="form-label">
+              Postal Code <span class="required">*</span>
+            </label>
+            <input type="text"
+                   class="form-control"
+                   name="postalCode"
+                   [(ngModel)]="doctor.postalCode"
+                   required
+                   placeholder="Enter Postal Code">
+          </div>
+
+          <!-- Address -->
+          <div class="col-md-8">
+            <label class="form-label">Address</label>
+            <textarea class="form-control"
+                      rows="3"
+                      name="address"
+                      [(ngModel)]="doctor.address"
+                      placeholder="Enter Address">
+            </textarea>
+          </div>
+
+          <!-- Description -->
+          <div class="col-md-12">
+            <label class="form-label">Description</label>
+            <textarea class="form-control"
+                      rows="3"
+                      name="description"
+                      [(ngModel)]="doctor.description"
+                      placeholder="Enter Doctor Profile Description">
+            </textarea>
+          </div>
+
+        </div>
+
+        <!-- Buttons -->
+        <div class="mt-4 d-flex justify-content-end gap-3">
+
+          <button type="button"
+                  class="btn btn-outline-secondary px-4"
+                  (click)="onCancel()">
+            Cancel
+          </button>
+
+          <button type="submit"
+                  class="btn btn-primary px-4"
+                  [disabled]="doctorForm.invalid">
+            {{ isEditMode ? 'Update Doctor' : 'Register Doctor' }}
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+
+</div>

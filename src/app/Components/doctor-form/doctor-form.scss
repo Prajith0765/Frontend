@@ -1,0 +1,50 @@
+/* Doctor Page Container */
+.patient-page {
+  padding: 30px;
+  background: linear-gradient(135deg, #f4f7fb, #eef2f7);
+  min-height: 100vh;
+}
+
+/* Page Header */
+.patient-page h2 {
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.patient-page p {
+  font-size: 15px;
+  margin-top: 5px;
+}
+
+/* Grid Wrapper Styling */
+app-grid-table {
+  display: block;
+  margin-top: 20px;
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+  transition: 0.3s ease-in-out;
+}
+
+/* Hover Lift Effect */
+app-grid-table:hover {
+  transform: translateY(-3px);
+}
+
+.required {
+  color: #dc3545;   /* Bootstrap danger red */
+  font-weight: 600;
+  margin-left: 4px;
+}
+
+/* Optional: Improve Buttons inside Grid */
+button {
+  border-radius: 8px !important;
+  font-weight: 500;
+  transition: 0.2s ease-in-out;
+}
+
+button:hover {
+  transform: translateY(-2px);
+}

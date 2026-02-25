@@ -1,0 +1,53 @@
+<kendo-grid
+  [data]="gridView"
+  [pageSize]="10"
+  [pageable]="true"
+  [sortable]="true"
+ 
+  [resizable]="true"
+  [height]="500"
+>
+
+  <!-- Toolbar -->
+  <ng-template kendoGridToolbarTemplate>
+
+    <kendo-textbox
+      placeholder="Search..."
+      (valueChange)="gridView = data">
+    </kendo-textbox>
+
+    <kendo-grid-spacer></kendo-grid-spacer>
+
+    <button class="btn btn-success"
+            (click)="create.emit()">
+      Add
+    </button>
+
+  </ng-template>
+
+  <!-- Dynamic Columns -->
+  <kendo-grid-column
+    *ngFor="let col of columns"
+    [field]="col.field"
+    [title]="col.title"
+    [width]="col.width ?? 100">
+  </kendo-grid-column>
+
+  <!-- Actions Column -->
+  <kendo-grid-column title="Actions" [width]="150">
+    <ng-template kendoGridCellTemplate let-dataItem>
+
+      <button class="btn btn-sm btn-warning me-2"
+              (click)="edit.emit(dataItem)">
+        ✏
+      </button>
+
+      <button class="btn btn-sm btn-danger"
+              (click)="delete.emit(dataItem)">
+        🗑
+      </button>
+
+    </ng-template>
+  </kendo-grid-column>
+
+</kendo-grid>

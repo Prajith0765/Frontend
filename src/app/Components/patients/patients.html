@@ -1,0 +1,22 @@
+<div class="container-fluid patient-page">
+
+  <!-- Page Header -->
+  <div class="row mb-4">
+    <div class="col">
+      <h2 class="fw-bold text-primary">Patient Management</h2>
+      <p class="text-muted">
+        Manage patient records efficiently using CRUD operations.
+      </p>
+    </div>
+  </div>
+
+  <!-- Grid Component -->
+  <app-grid-table
+      [data]="patients"
+      [columns]="gridColumns"
+      (create)="onCreate()"
+      (edit)="onEdit($event)"
+      (delete)="onDelete($event)">
+  </app-grid-table>
+
+</div>
